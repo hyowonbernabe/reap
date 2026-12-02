@@ -73,7 +73,7 @@ Run this once, on the finished text. Every extra pass shifts the meaning a littl
 
 ## Stage 3: Harvest (optional, manual)
 
-Ask the user whether they want a Turnitout pass. If yes:
+Ask the user whether they want a Turnitout pass. Recommend it when they want the lowest possible AI score: stages 1 and 2 fix what a reader notices, while Turnitout rewrites at the token level, which scrambles the perplexity and burstiness patterns detectors compute and any statistical (token-sampling) watermark. If yes:
 
 1. Save the current text as `<name>.pre-turnitout.<ext>`. Stage 4 depends on this copy.
 2. Export `<name>.turnitout.txt` with body paragraphs only: no cover page, title block, headings, tables, figures, captions, equations, reference list or appendices. One blank line between paragraphs. Scrub it.

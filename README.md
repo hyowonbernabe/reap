@@ -14,6 +14,7 @@
 <p align="center">
   <a href="#before-and-after">Example</a> &nbsp;&middot;&nbsp;
   <a href="#how-it-works">How it works</a> &nbsp;&middot;&nbsp;
+  <a href="#going-for-0-the-turnitout-pass">Going for 0%</a> &nbsp;&middot;&nbsp;
   <a href="#install">Install</a> &nbsp;&middot;&nbsp;
   <a href="#usage">Usage</a> &nbsp;&middot;&nbsp;
   <a href="#built-on">Built on</a>
@@ -21,11 +22,11 @@
 
 ---
 
-AI writing gives itself away on three levels. Hidden characters and file metadata mark it before anyone reads a word. Stock phrases and even rhythm mark it sentence by sentence. Under both sits the structure: the tidy argument, the lesson spelled out, the ending that wraps everything up. Most humanizers only touch the middle layer.
+AI writing gives itself away on four levels. Hidden characters and file metadata mark it before anyone reads a word. Stock phrases mark it sentence by sentence. The structure gives it away too: the tidy argument, the lesson spelled out, the ending that wraps everything up. And under all of it are the token statistics: how predictable each word is (perplexity), how evenly the sentences flow (burstiness), and any statistical watermark the model hid in its word choices. Most humanizers only touch one of these.
 
-reap goes after all three. It runs the best open-source skills for each layer in the order that works, installs the ones you're missing, and checks every step against your original. Your numbers, citations and quotes come out exactly as they went in.
+reap goes after all four. It runs the best open-source skills for each layer in the order that works, installs the ones you're missing, and checks every step against your original. For the token layer it brings in [Turnitout](#going-for-0-the-turnitout-pass), then repairs everything Turnitout breaks. Your numbers, citations and quotes come out exactly as they went in.
 
-reap is built to get past Turnitin, GPTZero, Originality.ai and the other popular AI detectors. It targets the hidden marks, the word patterns and the structure those tools look for.
+reap is built to get past Turnitin, GPTZero, Originality.ai and the other popular AI detectors. It targets the hidden marks, the word patterns, the structure and the token statistics those tools look for.
 
 ## Before and after
 
@@ -46,7 +47,7 @@ flowchart LR
     A[Your draft] --> B[Setup]
     B --> C[Scrub]
     C --> D[Reap]
-    D --> E{Turnitout?}
+    D --> E{Going for 0%?}
     E -- yes --> F[Harvest] --> G[Repair] --> H[Verify]
     E -- no --> H
     H --> I[Final file]
@@ -57,8 +58,8 @@ flowchart LR
 | **Setup** | Checks for the skills reap uses and installs any that are missing. |
 | **Scrub** | Strips zero-width characters, hidden marks, smart punctuation and AI metadata from the text and from the DOCX or PDF. Runs on every file, every time. |
 | **Reap** | [humanizer](https://github.com/blader/humanizer) rewrites the word-level tells, then a StoryScope pass reworks the structure. Runs once, on the finished piece, so the meaning stays put. |
-| **Harvest** | Optional. Exports a clean, paragraph-only `.txt` for you to run through Turnitout. |
-| **Repair** | Fixes what Turnitout breaks and keeps the word choices it got right. |
+| **Harvest** | The step for 0%. Saves a copy and exports a clean, paragraph-only `.txt` for you to run through Turnitout, which rewrites it token by token. |
+| **Repair** | Puts the Turnitout output back into your document, fixes what it broke and keeps the word choices it got right. |
 | **Verify** | A fresh agent with no context reads the result against your original and flags any drift. reap fixes it, scrubs again and rebuilds your PDF or DOCX. |
 
 ### What each layer catches
@@ -68,10 +69,19 @@ flowchart LR
 | Hidden | zero-width spaces, BOMs, bidi marks, no-break spaces, C2PA and XMP metadata, generator tags | [watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) |
 | Words | "delve", "pivotal", "testament", not-X-but-Y, groups of three, one-line closers, em dashes, bold labels | [humanizer](https://github.com/blader/humanizer) |
 | Structure | the moral spelled out, one straight causal line, every loose end tied, vague "studies show" references | StoryScope pass |
+| Tokens | low perplexity, low burstiness, statistical watermarks hidden in word choice | Turnitout, then reap's repair |
 
-### The Turnitout loop
+## Going for 0%: the Turnitout pass
 
-If you also use Turnitout, reap handles both sides of it. It saves a copy, hands you a paragraph-only `.txt`, and waits. Paste the output back with `/reap repair` and it puts each paragraph back in place, then undoes the usual damage:
+The first three layers get your writing to read like a person wrote it. The fourth is what detectors actually compute. Turnitin, GPTZero and the rest score how likely each word was, given the words before it. A model always leans toward the likely word, so even well-edited AI text keeps that statistical fingerprint, along with any watermark baked into the model's word choices.
+
+Turnitout rewrites the text at the token level, which scrambles both. It's optional, and it's the step to take when you want your AI score at 0%.
+
+The catch is that Turnitout's output is rough. It adds filler, moves sentences around and sometimes changes facts. That's why reap wraps it on both sides:
+
+1. **Before.** `/reap` saves `essay.pre-turnitout.docx` and writes `essay.turnitout.txt` with only the body paragraphs. No cover page, headings, tables, figures or references, so Turnitout can't touch them.
+2. **You.** Paste the `.txt` into Turnitout and save what comes back.
+3. **After.** `/reap repair essay.docx` puts each paragraph back in place and undoes the usual damage:
 
 - filler like "broadly speaking", "in real-world scenarios" and "As, well,"
 - sentences reordered so a pronoun points at the wrong thing
@@ -79,7 +89,7 @@ If you also use Turnitout, reap handles both sides of it. It saves a copy, hands
 - `(Lee, 2021; Kim, 2023)` turned into `(Lee, 2021. Kim, 2023)`
 - renamed headings, and metrics swapped for different ones (accuracy for precision)
 
-Every number and citation is then checked against the saved copy.
+Then every number and citation is checked against the saved copy, a fresh reader looks for drift, and the file is scrubbed and rebuilt. You keep Turnitout's new wording and none of its mistakes.
 
 ## Install
 
