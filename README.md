@@ -15,6 +15,8 @@ AI text gives itself away on three levels. Hidden characters and file metadata m
 
 It does this by running the best skills already out there, in the order that works, and checking every step. Point it at a finished essay, report or post and it hands back writing that reads like you wrote it, with every number, citation and quote exactly where you left it.
 
+reap is built to get past Turnitin, GPTZero, Originality.ai and the other popular AI detectors. It goes after the hidden marks, the word patterns and the structure that those tools look for.
+
 ## How it works
 
 1. **Setup.** reap checks for the skills it uses and installs any you don't have.
