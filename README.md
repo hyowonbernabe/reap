@@ -75,7 +75,7 @@ flowchart LR
 
 The first three layers get your writing to read like a person wrote it. The fourth is what detectors actually compute. Turnitin, GPTZero and the rest score how likely each word was, given the words before it. A model always leans toward the likely word, so even well-edited AI text keeps that statistical fingerprint, along with any watermark baked into the model's word choices.
 
-Turnitout rewrites the text at the token level, which scrambles both. It's optional, and it's the step to take when you want your AI score at 0%.
+[Turnitout](https://github.com/AhmadHassan-BTed/Turnitout-Humanizer) rewrites the text at the token level, which scrambles both. It's optional, and it's the step to take when you want your AI score at 0%.
 
 The catch is that Turnitout's output is rough. It adds filler, moves sentences around and sometimes changes facts. That's why reap wraps it on both sides:
 
@@ -138,11 +138,12 @@ reap won't invent a fact, source or result to make a sentence sound better.
 
 ## Built on
 
-reap brings these projects together and installs them for you. Go give them a star.
+reap brings these projects together and installs the skills for you. Go give them a star.
 
 - **[humanizer](https://github.com/blader/humanizer)** by blader. The sentence-level rewrite, built on Wikipedia's guide to spotting AI writing. MIT.
 - **[watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover)** by Guillaume Meyer. Its `clean-user-facing-text` and `remove-ai-marks` skills power the scrub. MIT.
 - **[StoryScope](https://arxiv.org/abs/2604.03136)** by Russell et al. The research behind the structural pass. It found that narrative features alone separate human from AI fiction at 93.2% macro-F1, and that word-level editing barely moves that number. reap ships a skill built on its findings.
+- **[Turnitout](https://github.com/AhmadHassan-BTed/Turnitout-Humanizer)** by Ahmad Hassan. The token-level rewrite behind the 0% pass. You run it yourself; reap prepares the text going in and repairs what comes out.
 
 ## License
 
